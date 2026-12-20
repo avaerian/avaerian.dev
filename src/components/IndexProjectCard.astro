@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import {
+    IconPolygon,
+    IconVersions,
+    IconGitCommit,
+    
+    IconCoffee,
+    IconTriangleSquareCircle,
+    IconBrandMinecraft,
+} from "@tabler/icons-astro";
+
+const { image, title, desc, commit, version = "v1.0.0"} = Astro.props;
+
+export interface ProjectInfo {
+    image?: ImageMetadata | string,
+    title: string,
+    desc: string,
+    commit: string,
+    version?: string, //TODO: create version interface??
+}
+---
+
+
+<li>
+    <a href="#" class="project">
+        <div class="project-image">
+            { image !== undefined && <Image src={image} alt={title}/> } <!-- Replace {title} with something different? -->
+        </div>
+        <div class="project-header">
+            <span class="project-type">
+                <IconPolygon stroke="1.75" />
+                <p class="project-mono-text">Project</p>
+            </span>
+            <span class="project-version">
+                <IconVersions />
+                <p class="project-mono-text">{version}</p>
+            </span>
+            <span class="project-commit">
+                <IconGitCommit />
+                <p class="project-mono-text">{commit}</p>
+            </span>
+        </div>
+        <div class="project-text">
+            <h1>{title}</h1>
+            <p>{desc}</p>
+        </div>
+        <div class="project-tags">
+            <span class="project-tag ptag-java">
+                <IconCoffee stroke="1.75" />
+                <p>Java</p>
+            </span>
+            <span class="project-tag ptag-gradle">
+                <IconTriangleSquareCircle stroke="1.75" />
+                <p>Gradle</p>
+            </span>
+            <span class="project-tag ptag-minecraft">
+                <IconBrandMinecraft stroke="1.75" />
+                <p>Minecraft</p>
+            </span>
+        </div>
+    </a>
+</li>
+
+<style>
+
+</style>

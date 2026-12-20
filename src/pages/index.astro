@@ -13,6 +13,7 @@ import {
     IconBrandTwitch,
     IconMail,
     IconArrowUpRight,
+    /*
     IconSticker2,
     IconCalendar,
     IconClef,
@@ -47,20 +48,21 @@ import {
 
     IconBrandCpp,
     IconBrandRust,
-    IconCoffee // Java
-    // IconExternalLink,
-    // IconMatchstick,
-    // IconSchool,
-    // IconBook,
-    // IconBook2,
-    // IconTerminal,
-    // IconDog,
-    // IconClock,
-    // IconSun,
-    // IconSunLow,
-    // IconSunset2,
-    // IconClipboard,
-    // IconPencil,
+    IconCoffee, // Java
+    IconExternalLink,
+    IconMatchstick,
+    IconSchool,
+    IconBook,
+    IconBook2,
+    IconTerminal,
+    IconDog,
+    IconClock,
+    IconSun,
+    IconSunLow,
+    IconSunset2,
+    IconClipboard,
+    IconPencil,
+    */
  } from '@tabler/icons-astro'
 
 import etherTitle from '../assets/ether_title.png'
@@ -72,9 +74,57 @@ import etherTitle from '../assets/ether_title.png'
 // import twitch from '../assets/icons/twitch.svg';
 // import twitter from '../assets/icons/twitter.svg';
 
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import BlogCard, { TypeNote, TypePost, TypeTutorial } from '../components/IndexBlogCard.astro';
+import type { PostType, PostInfo } from '../components/IndexBlogCard.astro';
+import ProjectCard from '../components/IndexProjectCard.astro';
+import type { ProjectInfo } from '../components/IndexProjectCard.astro';
 //import Image from 'astro/components/Image.astro';
+
+const recentPosts: PostInfo[] = [
+    { 
+        title: "Fundamentals of Java: Streams",
+        type: TypePost,
+        date: new Date("November 4"), 
+        text: "Skyblock project for Minecraft focused on performance and cleanliness project for Minecraft focused project for Minecraft focused project for Minecraft focused project for Minecraft focused."
+    },
+
+    { 
+        title: "Fundamentals of Java: Streams 4",
+        type: TypeNote,
+        date: new Date("November 5"), 
+        text: "Skyblock project for Minecraft focused on performance and cleanliness project for Minecraft focused project for Minecraft focused project for Minecraft focused project for Minecraft focused."
+    },
+
+    { 
+        title: "Fundamentals of Java: Streams 6",
+        type: TypeTutorial,
+        date: new Date("November 7"), 
+        text: "Skyblock project for Minecraft focused on performance and cleanliness project for Minecraft focused project for Minecraft focused project for Minecraft focused project for Minecraft focused."
+    },
+]
+
+const projects: ProjectInfo[] = [
+    {
+        title: "Hello, world!",
+        desc: "Skyblock project for Minecraft focused on performance and cleanliness.",
+        commit: "#abcdef",
+    },
+
+    {
+        title: "c4_lang",
+        desc: "Skyblock project for Minecraft focused on performance and cleanliness.",
+        commit: "#ghijkl",
+    },
+
+    {
+        image: etherTitle,
+        title: "Hello, world!",
+        desc: "Skyblock project for Minecraft focused on performance and cleanliness.",
+        commit: "#mnopqr",
+    },
+];
+
 ---
 
 <Layout>
@@ -86,7 +136,8 @@ import Layout from '../layouts/Layout.astro';
         <Image id="portrait" src={myPortrait} alt="Gabriel Simon" loading="eager" />
         <h1>Gabriel Simon</h1>
         <!-- <p>Programmer who views code as an artform.</p> -->
-        <p>I'm a developer who enjoys solving problems and building tools using C, C++, Java, Rust, Astro, and more.</p>
+        <p>I'm a developer who enjoys solving problems and learning. I take interest in math, programming, and music production, along with playing drums. Building tools using C, C++, Java, Rust, Astro, and more.</p>
+        <p>This website ultimately serves the purpose of providing a space to publish my thoughts on current world events, skills I'm learning, programming snippets, and personal secrets.</p>
         <div class="social-media">
             <a class="social-icon" href="https://bsky.app/profile/avaerian.dev"><IconBrandBluesky /></a>
             <a class="social-icon" href="https://github.com/avaerian"><IconBrandGithub /></a>
@@ -108,111 +159,16 @@ import Layout from '../layouts/Layout.astro';
                         <a href="#"><p>View all</p><IconArrowUpRight /></a>
                     </div>                
                     <ul>
-                        <li>
-                            <a href="#" class="project">
-                                <div class="project-image">
-                                    <Image src={etherTitle} alt="Ether"/>
-                                </div>
-                                <div class="project-header">
-                                    <span class="project-type">
-                                        <IconPolygon stroke="1.75" />
-                                        <p class="project-mono-text">Project</p>
-                                    </span>
-                                    <span class="project-version">
-                                        <IconVersions />
-                                        <p class="project-mono-text">v1.0.0</p>
-                                    </span>
-                                    <span class="project-commit">
-                                        <IconGitCommit />
-                                        <p class="project-mono-text">#abcdef</p>
-                                    </span>
-                                </div>
-                                <div class="project-text">
-                                    <h1>Ether</h1>
-                                    <p>Skyblock project for Minecraft focused on performance and cleanliness.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="project-tag ptag-java">
-                                        <IconCoffee stroke="1.75" />
-                                        <p>Java</p>
-                                    </span>
-                                    <span class="project-tag ptag-gradle">
-                                        <IconTriangleSquareCircle stroke="1.75" />
-                                        <p>Gradle</p>
-                                    </span>
-                                    <span class="project-tag ptag-minecraft">
-                                        <IconBrandMinecraft stroke="1.75" />
-                                        <p>Minecraft</p>
-                                    </span>
-                                </div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="project">
-                                <div class="project-image">
-                                    <Image src={etherTitle} alt="Ether"/>
-                                </div>
-                                <div class="project-header">
-                                    <span class="project-type">
-                                        <IconPolygon stroke="1.75" />
-                                        <p class="project-mono-text">Project</p>
-                                    </span>
-                                    <span class="project-version">
-                                        <IconVersions />
-                                        <p class="project-mono-text">v1.0.0</p>
-                                    </span>
-                                    <span class="project-commit">
-                                        <IconGitCommit />
-                                        <p class="project-mono-text">#abcdef</p>
-                                    </span>
-                                </div>
-                                <div class="project-text">
-                                    <h1>c4_lang compiler</h1>
-                                    <p>Skyblock project for Minecraft focused on performance and cleanliness.</p>
-                                </div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="project">
-                                <div class="project-image">
-                                    <Image src={etherTitle} alt="Ether"/>
-                                </div>
-                                <div class="project-header">
-                                    <span class="project-type">
-                                        <IconPolygon stroke="1.75" />
-                                        <p class="project-mono-text">Project</p>
-                                    </span>
-                                    <span class="project-version">
-                                        <IconVersions />
-                                        <p class="project-mono-text">v1.0.0</p>
-                                    </span>
-                                    <span class="project-commit">
-                                        <IconGitCommit />
-                                        <p class="project-mono-text">#abcdef</p>
-                                    </span>
-                                </div>
-                                <div class="project-text">
-                                    <h1>Ether</h1>
-                                    <p>Skyblock project for Minecraft focused on performance and cleanliness.</p>
-                                </div>
-                                <div class="project-tags">
-                                    <span class="project-tag ptag-java">
-                                        <IconCoffee stroke="1.75" />
-                                        <p>Java</p>
-                                    </span>
-                                    <span class="project-tag ptag-gradle">
-                                        <IconTriangleSquareCircle stroke="1.75" />
-                                        <p>Gradle</p>
-                                    </span>
-                                    <span class="project-tag ptag-minecraft">
-                                        <IconBrandMinecraft stroke="1.75" />
-                                        <p>Minecraft</p>
-                                    </span>
-                                </div>
-                            </a>
-                        </li>
+                        {
+                            projects.map((project) => (
+                                <ProjectCard 
+                                    image={project.image} 
+                                    title={project.title} 
+                                    desc={project.desc} 
+                                    commit={project.commit} 
+                                    version={project.version} />
+                            ))
+                        }
                     </ul>
                 </div>
             </div>
@@ -223,76 +179,11 @@ import Layout from '../layouts/Layout.astro';
                         <a href="#">View all<IconArrowUpRight /></a>
                     </div>
                     <ul>
-                        <li>
-                            <a href="#" class="post-entry">
-                                <div class="post-header">
-                                    <span class="post-type post">
-                                        <IconSticker2 stroke="1.75" />
-                                        <p class="post-mono-text">Post</p>
-                                    </span>
-                                    <span class="post-date">
-                                        <IconCalendar stroke="1.75" />
-                                        <p class="post-mono-text">November 1</p>
-                                    </span>
-                                </div>
-                                <div class="post-text">
-                                    <h1>Fundamentals of Java: Streams</h1>
-                                    <p>Skyblock project for Minecraft focused on performance and cleanliness project for Minecraft focused project for Minecraft focused project for Minecraft focused project for Minecraft focused.</p>
-                                </div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="post-entry">
-                                <div class="post-header">
-                                    <span class="post-type note">
-                                        <IconClef stroke="1.75" />
-                                        <p class="post-mono-text">Note</p>
-                                    </span>
-                                    <span class="post-date">
-                                        <IconCalendar stroke="1.75" />
-                                        <p class="post-mono-text">November 1</p>
-                                    </span>
-                                </div>
-                                <div class="post-text">
-                                    <h1>Fundamentals of Java: Streams</h1>
-                                    <p>Skyblock project for Minecraft focused on performance and cleanliness project for Minecraft focused project for Minecraft focused project for Minecraft focused project for Minecraft focused.</p>
-                                </div>
-                                <ul class="post-tags">
-                                    <li class="post-tag tag-java">
-                                        <p>java/</p>
-                                    </li>
-                                    <li class="post-tag tag-ether">
-                                        <p>ether/</p>
-                                    </li>
-                                    <li class="post-tag tag-algorithm">
-                                        <p>algorithm/</p>
-                                    </li>
-                                    <li class="post-tag tag-math">
-                                        <p>math/</p>
-                                    </li>
-                                </ul>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="post-entry">
-                                <div class="post-header">
-                                    <span class="post-type tutorial">
-                                        <IconSeedling stroke="1.75" />
-                                        <p class="post-mono-text">Tutorial</p>
-                                    </span>
-                                    <span class="post-date">
-                                        <IconCalendar stroke="1.75" />
-                                        <p class="post-mono-text">November 1</p>
-                                    </span>
-                                </div>
-                                <div class="post-text">
-                                    <h1>Fundamentals of Java: Streams</h1>
-                                    <p>Skyblock project for Minecraft focused on performance and cleanliness project for Minecraft focused project for Minecraft focused project for Minecraft focused project for Minecraft focused.</p>
-                                </div>
-                            </a>
-                        </li>
+                        {
+                            recentPosts.map((post) => (
+                                <BlogCard title={post.title} type={post.type} date={post.date} text={post.text} />
+                            ))
+                        }
                     </ul>
                 </div>                
             </div>
@@ -312,7 +203,9 @@ import Layout from '../layouts/Layout.astro';
     }
 
     * {
-        font-family: "Playfair Display", sans-serif;
+        /* font-family: "Playfair Display", sans-serif; */
+        /* font-family: "Hind Siliguri"; */
+        font-family: "Hind Siliguri";
         margin: 0;
     }
 
@@ -336,12 +229,6 @@ import Layout from '../layouts/Layout.astro';
         background: hsl(0, 0%, 99%);
     }
 
-    .section-title {
-        font-family: "Bytesized", monospace;
-        font-size: 24px;
-        margin-left: 82px;
-    }
-
     /* Welcome section */
     #intro {
         display: flex;
@@ -360,13 +247,15 @@ import Layout from '../layouts/Layout.astro';
 
 
     #intro > h1 {
-        font-family: "Redaction 50", sans-serif;
+        /* font-family: "Redaction 50", sans-serif; */
+        font-family: "Newsreader";
         font-size: 48px;
         margin-top: 20px;
     }
 
     #intro > p {
         margin: 10px 0 20px 0;
+        max-width: 80%;
     }
 
     .social-media {
@@ -485,7 +374,8 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .bp-title > h1 {
-        font-family: "Bytesized", monospace;
+        /* font-family: "Bytesized", monospace; */
+        font-family: "Newsreader";
         color: #2c2e2f;
         /* font-family: "Ubuntu", sans-serif; */
         /* font-size: 24px; */
@@ -497,6 +387,9 @@ import Layout from '../layouts/Layout.astro';
         align-items: center;
         gap: 4px;
         transition: all 0.3s ease-in-out;
+        /* text-decoration: underline dotted;
+        text-transform: uppercase;
+        letter-spacing: 1px; */
     }
 
     .bp-title > a:hover {
@@ -546,86 +439,6 @@ import Layout from '../layouts/Layout.astro';
 
     .bp-section-content > ul > li:hover {
         transform: translateY(-8px);
-    }
-
-    .post-entry, .project {
-        display: flex;
-        flex-flow: column nowrap;
-        gap: 12px;
-        padding: 20px;
-        font-weight: initial;
-        background: white;
-    }
-
-    .post-mono-text, .project-mono-text {
-        font-family: "Ubuntu Mono", monospace;
-        font-size: 15px;
-    }
-
-    .post-header, .post-header > *, 
-    .project-header, .project-header > * {
-        display: flex;
-        flex-flow: row nowrap;
-        align-items: center;
-    }
-
-    .post-header, .project-header {
-        gap: 14px;
-    }
-
-    .post-header > *, .project-header > * {
-        gap: 4px;
-    }
-
-    .post {
-        color: #f1ad24;
-    }
-
-    .note {
-        color: #7a7aff;
-    }
-
-    .tutorial {
-        color: #1ddd8d;
-    }
-
-    .post-header > * > svg,
-    .project-header > * > svg,
-    .project-tag > svg {
-        width: 16px;
-        height: auto;
-    }
-
-    .post-date, .project-header {
-        color: #7a7a85;
-    }
-
-    .post-text, .project-text {
-        color: #3a3a3d;
-    }
-
-    .post-text > h1, .project-text > h1 {
-        /* font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
-        font-weight: 500;
-        font-family: "Ubuntu", sans-serif;
-        font-size: 22px;
-        margin-bottom: 6px;
-    }
-
-    .post-text > p, .project-text > p {
-        /* font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
-        font-family: "Ubuntu", sans-serif;
-        line-height: 135%;
-    }
-
-    .post-tags, .project-tags {
-        display: flex;
-        flex-flow: row wrap;
-        align-items: center;
-        padding: 0;
-        margin: 0;
-        list-style: none;
-        gap: 8px;
     }
 
     .project-tags {
