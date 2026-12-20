@@ -8,10 +8,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "preview": "bun run build && wrangler dev",
+    "astro": "astro",
+    "generate-types": "wrangler types",
+    "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/preact": "^6.1.6",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "react-three": "^0.9.7",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "wrangler": "^4.176.0"
   }
 }
