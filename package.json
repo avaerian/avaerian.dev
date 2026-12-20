@@ -23,11 +23,13 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "preact": "^11.3.0",
     "preact-reconciler": "^0.2.3"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.2.0",
     "react-three": "^0.9.7",
     "three": "^0.187.0",
     "wrangler": "^4.176.0"
